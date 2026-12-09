@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-075357-4DFE-TaGoodInvolutionsThreeInvariants",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For any two finite nonabelian groups $G$ and $K$ satisfying $|G|=|K|$, $|Z(G)|=|Z(K)|$, and $k(G)=k(K)$, must $|\\operatorname{Good}(\\operatorname{Conj}G)|=|\\operatorname{Good}(\\operatorname{Conj}K)|$? If so, is there an exact formula for this count in terms of $|G|$, $|Z(G)|$, and $k(G)$?",
+          "title": "Do three group invariants determine the number of good involutions? (Ta, Problem 11.6)",
+          "value": "The question asks whether three familiar group invariants suffice to count all good involutions of a finite nonabelian group's conjugation quandle."
+        },
+        "zh": {
+          "statement": "对任意两个有限非阿贝尔群 $G$ 和 $K$，若 $|G|=|K|$、$|Z(G)|=|Z(K)|$ 且 $k(G)=k(K)$，是否必有 $|\\operatorname{Good}(\\operatorname{Conj}G)|=|\\operatorname{Good}(\\operatorname{Conj}K)|$？若是，能否用 $|G|$、$|Z(G)|$ 和 $k(G)$ 给出计算该数的精确公式？",
+          "title": "三个群不变量能否决定良对合数？（Ta 问题 11.6）",
+          "value": "这道题考察群的阶、中心的阶和共轭类数这三个常用不变量是否足以计数有限非阿贝尔群的共轭拟群的全部良对合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lực Ta"
+        ],
+        "locator": "arXiv:2505.08090v5, §11, Problem 11.6, p. 27 (determination and conditional formula).",
+        "path": "README.md",
+        "prior_credit": "Lực Ta posed the question in Problem 11.6. His Theorem 6.7 characterizes good involutions via central functions, and Appendix B gives the motivating computations. Trureturing's pinned result supplies a counterexample using two semidirect products of order 64. Their center orders are both 4 and their class numbers are both 22, while their complete good-involution counts are 8,847,360 and 2,160,000.",
+        "revision": "1111f0b8c7945799bc5eb9a91b1be3903c5d7d68",
+        "sha256": "da4560abe2439765f85e55962462a1fb480c49f5f20a4505771bd9c2a5068188"
+      },
+      "state": "preparing",
+      "target_digest": "d00a2c68695c7a675d4e690b6518e01557cc95c82f709e6c092f36287aebb506"
+    }
+  }
 }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every finite group is isomorphic to a group on Fin n, and transporting the group structure and conjugation maps preserves each count and invariant. Type therefore realizes the full finite domain.",
+      "clause": "finite-nonabelian-domain",
+      "conclusion": "The domain restrictions enter as premises of the universal equality of counts for groups sharing the three invariants.",
+      "definitions": "The Group instances give both group laws, and each existential inequality means that the corresponding multiplication is noncommutative.",
+      "dependencies": "The domain encoding uses Mathlib's Group and Fintype interfaces and Lean's DecidableEq, with noncommutativity expressed directly via multiplication.",
+      "hypotheses": "Fintype gives a finite enumeration and DecidableEq is available on every finite carrier. No group structure is excluded by requiring these data.",
+      "nonvacuity": "The symmetric group on three letters is a finite nonabelian group. Taking it for both carriers satisfies the domain and all three invariant equalities.",
+      "quantifiers": "The universal binders range over two independently chosen finite group carriers, with separate instances and witnesses for each.",
+      "scope_and_credit": "Ta poses the finite nonabelian problem on page 27. Universal comparison of two groups is the Lean formulation of determination by the three numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The center contains the identity, and a trivial center has order one. The class count includes the identity class and every other class.",
+      "clause": "three-invariants",
+      "conclusion": "The conclusion compares the whole-group good-involution counts under equality of the three numbers appearing in Problem 11.6.",
+      "definitions": "Nat.card G is the group order, Nat.card of the center subtype is the center order, and ConjClasses G has one element per conjugacy class.",
+      "dependencies": "Mathlib supplies Subgroup.center, ConjClasses and Nat.card. Each counted type is finite because its ambient group is finite.",
+      "hypotheses": "The three equality premises are conjunctive in substance. They compare only the three cardinalities and require no maps between the groups.",
+      "nonvacuity": "The two semidirect products used in the later Trureturing refutation both have group order 64, center order 4 and 22 conjugacy classes.",
+      "quantifiers": "The size, center size and conjugacy class count equalities are each required for the same pair G and K.",
+      "scope_and_credit": "The invariant tuple comes from Ta's Problem 11.6 and Appendix B gives the meaning of k(G). The order-64 witnesses belong to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Conjugation by the identity acts trivially and every central element acts trivially. Such elements and maps remain part of the carrier and the axioms.",
+      "clause": "whole-conjugation-quandle",
+      "conclusion": "Projection to the group carries wholeConj to the structure map of Conj G in Example 2.6.",
+      "definitions": "The subtype of Finset.univ is canonically bijective to the entire group. The value of wholeConj x y is exactly x times y times the inverse of x.",
+      "dependencies": "The Lean definition uses Mathlib's Finset.univ and Finset.mem_univ. Conjugation by x inverse gives the inverse map by the group laws.",
+      "hypotheses": "Group structure gives conjugation and its inverse, and Fintype supplies Finset.univ. Membership of the product follows from universality of that finset.",
+      "nonvacuity": "Finset.univ contains the group's identity and every other element, so it carries the full quandle even when many elements induce the same map.",
+      "quantifiers": "The conjugation map is defined at every x in the finite carrier and acts on every y in that same carrier.",
+      "scope_and_credit": "Ta's Example 2.6 fixes the left conjugation convention. The Lean helper is adapted from Trureturing's conjugation-subquandle definition on the full carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition allows fixed points of rho and allows the identity map whenever each conjugation map is self-inverse. It uses the square-identity convention of the source.",
+      "clause": "count-of-good-functions",
+      "conclusion": "Nat.card counts every qualifying function once. The proof fields in the subtype do not distinguish functions with the same values.",
+      "definitions": "Involutive expresses that rho squared is the identity, the composition equation is commutation with s_x, and the two inverse laws express s_(rho x) = s_x inverse.",
+      "dependencies": "The predicate uses Mathlib's Function.Involutive, LeftInverse and RightInverse. The finite subtype cardinality is independent of any enumeration used to compute it.",
+      "hypotheses": "The self-inverse law implies bijectivity required by the symmetric group in Definition 3.8. The other two laws complete the good-involution predicate.",
+      "nonvacuity": "Inversion on the group is self-inverse and commutes with conjugation. Conjugating by x inverse is inverse to conjugating by x, so inversion is always counted.",
+      "quantifiers": "The counted subtype ranges over all functions from the full finite carrier to itself. Its laws hold at every x and the function equations hold on all inputs.",
+      "scope_and_credit": "Ta's Definition 3.8 and the explicit maps in Appendix B support a count of individual maps. The Lean subtype follows the Trureturing Good interface.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A triple realized by one group poses no comparison issue. Unattained triples impose no condition, and the formula request is conditional on determination on all realized triples.",
+      "clause": "determination-and-conditional-formula",
+      "conclusion": "The frozen target asserts the positive determination proposition. Its negation provides a negative answer and excludes any exact formula depending only on the triple.",
+      "definitions": "Determination means that the count is constant on each fiber of the invariant triple. A formula in the triple alone must have a single value on each such fiber.",
+      "dependencies": "Target imports Mathlib alone. The later solution folds the same whole-carrier predicate into the fixed Trureturing claim and applies its theorem giving the negation.",
+      "hypotheses": "The finite nonabelian domain and the three separate equalities match the source. The formula request has the explicit premise of an affirmative determination answer.",
+      "nonvacuity": "The actions by 5 and 7 on Z/16 in the two semidirect products by Z/4 realize the same triple but give counts 8,847,360 and 2,160,000.",
+      "quantifiers": "The target requires equal counts for every pair of finite nonabelian groups sharing all three invariants, across all finite orders.",
+      "scope_and_credit": "Ta poses the determination and conditional formula in Problem 11.6. Ta's Theorem 6.7 gives the central-function characterization, and Trureturing supplies the order-64 refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2836fcec009aafdfcd25b79797b2e3f7bb84a1d74490344cff4e2d4e07d44602",
+  "repository": "lean4human/L4H-20261209-075357-4DFE-TaGoodInvolutionsThreeInvariants",
+  "reviewer_operation": "site-review-Cc8khSSZAyIucETP_0VzyflaCQmzM8tzZnBc7MxlHr8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The statement of Problem 11.6 on page 27, Example 2.6 on page 5, Definition 3.8 on page 7 and Appendix B on page 30 account for all parts of the frozen proposition. The pairwise implication retains the whole finite nonabelian domain, compares the three source cardinalities separately, and counts every good function on each full carrier. The paper asks for a formula only after an affirmative determination answer. The same-triple counterexample defeats that prerequisite and any formula with those three inputs. Theorem 6.7 and the appendix provide characterization and census, while the counterexample and its verification are Trureturing's contribution.",
+  "source_digest": "da4560abe2439765f85e55962462a1fb480c49f5f20a4505771bd9c2a5068188",
+  "target_id": "proposition"
+}

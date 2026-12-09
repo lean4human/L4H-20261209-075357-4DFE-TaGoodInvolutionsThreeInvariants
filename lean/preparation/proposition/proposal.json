@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For any two finite nonabelian groups $G$ and $K$ satisfying",
+      "id": "finite-nonabelian-domain",
+      "lean_fragment": "  ∀ (G K : Type) [Group G] [Group K] [Fintype G] [Fintype K]\n    [DecidableEq G] [DecidableEq K],\n    (∃ x y : G, x * y ≠ y * x) → (∃ x y : K, x * y ≠ y * x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $Z(G)$ is the center and $k(G)$ is the number of conjugacy classes of $G$.",
+      "id": "three-invariants",
+      "lean_fragment": "    Nat.card G = Nat.card K →\n    Nat.card (Subgroup.center G) = Nat.card (Subgroup.center K) →\n    Nat.card (ConjClasses G) = Nat.card (ConjClasses K) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjugation quandle $\\operatorname{Conj}G$ has underlying set $G$ and conjugation maps $s_x(y)=xyx^{-1}$.",
+      "id": "whole-conjugation-quandle",
+      "lean_fragment": "private def wholeConj {G : Type*} [Group G] [Fintype G]\n    (x y : (Finset.univ : Finset G)) : (Finset.univ : Finset G) :=\n  ⟨x.val * y.val * x.val⁻¹, Finset.mem_univ _⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its set $\\operatorname{Good}(\\operatorname{Conj}G)$ consists of all functions $\\rho:G\\to G$ satisfying $\\rho^2=\\operatorname{id}_G$, $\\rho\\circ s_x=s_x\\circ\\rho$, and $s_{\\rho(x)}=s_x^{-1}$ for every $x\\in G$. The count distinguishes individual functions.",
+      "id": "count-of-good-functions",
+      "lean_fragment": "private noncomputable def wholeGoodCount (G : Type*) [Group G] [Fintype G] : ℕ :=\n  let X : Finset G := Finset.univ\n  Nat.card {ρ : X → X // Function.Involutive ρ ∧ ∀ x : X,\n    ρ ∘ wholeConj x = wholeConj x ∘ ρ ∧\n      Function.LeftInverse (wholeConj (ρ x)) (wholeConj x) ∧\n      Function.RightInverse (wholeConj (ρ x)) (wholeConj x)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any two finite nonabelian groups $G$ and $K$ satisfying $|G|=|K|$, $|Z(G)|=|Z(K)|$, and $k(G)=k(K)$, must $|\\operatorname{Good}(\\operatorname{Conj}G)|=|\\operatorname{Good}(\\operatorname{Conj}K)|$? If so, is there an exact formula for this count in terms of $|G|$, $|Z(G)|$, and $k(G)$?",
+      "id": "determination-and-conditional-formula",
+      "lean_fragment": "  ∀ (G K : Type) [Group G] [Group K] [Fintype G] [Fintype K]\n    [DecidableEq G] [DecidableEq K],\n    (∃ x y : G, x * y ≠ y * x) → (∃ x y : K, x * y ≠ y * x) →\n    Nat.card G = Nat.card K →\n    Nat.card (Subgroup.center G) = Nat.card (Subgroup.center K) →\n    Nat.card (ConjClasses G) = Nat.card (ConjClasses K) →\n    wholeGoodCount G = wholeGoodCount K",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1111f0b8c7945799bc5eb9a91b1be3903c5d7d68",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target expresses determination by comparing the counts for any two finite nonabelian groups with equal order, center order and class number.",
+      "credit": "Lực Ta posed Problem 11.6 in arXiv:2505.08090v5 and gave the central-function characterization in Theorem 6.7. Trureturing supplies the later formal counterexample.",
+      "motivation": "Problem 11.6 asks whether three familiar group invariants suffice for counting all good involutions of the whole conjugation quandle. Ta's census in Appendix B motivates the question.",
+      "statement": "For any two finite nonabelian groups $G$ and $K$ satisfying $|G|=|K|$, $|Z(G)|=|Z(K)|$, and $k(G)=k(K)$, must $|\\operatorname{Good}(\\operatorname{Conj}G)|=|\\operatorname{Good}(\\operatorname{Conj}K)|$? If so, is there an exact formula for this count in terms of $|G|$, $|Z(G)|$, and $k(G)$?",
+      "title": "Do three group invariants determine the number of good involutions? (Ta, Problem 11.6)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题对任意两个有限非阿贝尔群逐项比较三个不变量，并在三项相等时断言良对合数相等。",
+      "credit": "Lực Ta 在 arXiv:2505.08090v5 提出问题 11.6，并在定理 6.7 给出中心函数刻画。后续形式化反例来自 Trureturing。",
+      "motivation": "问题 11.6 受附录 B 普查启发，询问全群共轭拟群的良对合数是否由群阶、中心阶和共轭类数决定。",
+      "statement": "对任意两个有限非阿贝尔群 $G$ 和 $K$，若 $|G|=|K|$、$|Z(G)|=|Z(K)|$ 且 $k(G)=k(K)$，是否必有 $|\\operatorname{Good}(\\operatorname{Conj}G)|=|\\operatorname{Good}(\\operatorname{Conj}K)|$？若是，能否用 $|G|$、$|Z(G)|$ 和 $k(G)$ 给出计算该数的精确公式？",
+      "title": "三个群不变量能否决定良对合数？（Ta 问题 11.6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-075357-4DFE-TaGoodInvolutionsThreeInvariants",
+  "review_scope": {
+    "boundary_cases": "The trivial and other abelian groups are excluded by the two noncommutativity premises. Trivial centers and arbitrary class sizes are allowed. Counts include good maps with fixed points.",
+    "correspondence": {
+      "conclusion": "The registered proposition says their cardinalities of good functions agree. The later counterexample gives the negated proposition and rules out a formula in those three invariants.",
+      "correspondence": "Finset.univ is a copy of the whole group, Nat.card counts the subtype of qualifying functions, and the equality comparison exactly expresses constancy on the fibers of the three numerical invariants.",
+      "definitions": "Example 2.6 and Definition 3.8 give left conjugation on the full carrier and the three good-involution identities. Appendix B defines k(G) as the number of conjugacy classes.",
+      "hypotheses": "Both groups are finite and each has a noncommuting pair. Their group, center and conjugacy class cardinalities agree individually.",
+      "reviewer": "site-review-Cc8khSSZAyIucETP_0VzyflaCQmzM8tzZnBc7MxlHr8",
+      "scope": "The target covers the determination in 11.6 and the source conditions its formula request on determination. The bound for conjugation subquandles in 11.7 concerns a different proposition.",
+      "source_statement": "Ta, arXiv:2505.08090v5, Section 11, Problem 11.6, p. 27, asks whether the whole conjugation-quandle good-involution count is determined by the group order, center order and class number. The formula request begins with 'If so'."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its definitions specialize the Trureturing Good encoding to Finset.univ. The later proof uses the pinned Trureturing negation, with Ta credited for the characterization that underlies the count.",
+    "domains": "The group carriers are in Type, sufficient since each finite group transports to its own Fin n. Fintype and DecidableEq express the finite data and both groups have separate Group instances.",
+    "nonvacuity": "A finite nonabelian group paired with itself satisfies the premises. The two pinned order-64 groups exhibit equality of all three invariants even with unequal good-map counts.",
+    "preparer": "site-publication-1111f0b8c7945799bc5eb9a91b1be3903c5d7d68",
+    "reviewer": "site-review-Cc8khSSZAyIucETP_0VzyflaCQmzM8tzZnBc7MxlHr8",
+    "source_sha256": "da4560abe2439765f85e55962462a1fb480c49f5f20a4505771bd9c2a5068188",
+    "target_digest": "d00a2c68695c7a675d4e690b6518e01557cc95c82f709e6c092f36287aebb506"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lực Ta"
+    ],
+    "locator": "arXiv:2505.08090v5, §11, Problem 11.6, p. 27 (determination and conditional formula).",
+    "path": "README.md",
+    "prior_credit": "Lực Ta posed the question in Problem 11.6. His Theorem 6.7 characterizes good involutions via central functions, and Appendix B gives the motivating computations. Trureturing's pinned result supplies a counterexample using two semidirect products of order 64. Their center orders are both 4 and their class numbers are both 22, while their complete good-involution counts are 8,847,360 and 2,160,000.",
+    "revision": "1111f0b8c7945799bc5eb9a91b1be3903c5d7d68",
+    "sha256": "da4560abe2439765f85e55962462a1fb480c49f5f20a4505771bd9c2a5068188"
+  },
+  "source_digest": "da4560abe2439765f85e55962462a1fb480c49f5f20a4505771bd9c2a5068188",
+  "sources": {
+    "README.md": {
+      "sha256": "da4560abe2439765f85e55962462a1fb480c49f5f20a4505771bd9c2a5068188"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nThe whole-carrier conjugation and good-map definitions are adapted from\nTrureturing (Apache-2.0), `D5/S3/FiniteGroups/Quandles/ConjugationSubquandle.lean`\nand `TaThreeInvariantRefutation.lean` at 837f9c718ae0607cf45876459311ba4677717d22.\n-/\n\n/-- Conjugation by `x` in the whole-group quandle of Ta, Example 2.6. -/\nprivate def wholeConj {G : Type*} [Group G] [Fintype G]\n    (x y : (Finset.univ : Finset G)) : (Finset.univ : Finset G) :=\n  ⟨x.val * y.val * x.val⁻¹, Finset.mem_univ _⟩\n\n/-- The number of good involutions of the whole conjugation quandle.\nThe two inverse laws express `s_(ρ x) = (s_x)⁻¹` in Definition 3.8. -/\nprivate noncomputable def wholeGoodCount (G : Type*) [Group G] [Fintype G] : ℕ :=\n  let X : Finset G := Finset.univ\n  Nat.card {ρ : X → X // Function.Involutive ρ ∧ ∀ x : X,\n    ρ ∘ wholeConj x = wholeConj x ∘ ρ ∧\n      Function.LeftInverse (wholeConj (ρ x)) (wholeConj x) ∧\n      Function.RightInverse (wholeConj (ρ x)) (wholeConj x)}\n\n/-- The determination assertion in Ta, Problem 11.6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G K : Type) [Group G] [Group K] [Fintype G] [Fintype K]\n    [DecidableEq G] [DecidableEq K],\n    (∃ x y : G, x * y ≠ y * x) → (∃ x y : K, x * y ≠ y * x) →\n    Nat.card G = Nat.card K →\n    Nat.card (Subgroup.center G) = Nat.card (Subgroup.center K) →\n    Nat.card (ConjClasses G) = Nat.card (ConjClasses K) →\n    wholeGoodCount G = wholeGoodCount K\n",
+    "state": "preparing",
+    "target_digest": "d00a2c68695c7a675d4e690b6518e01557cc95c82f709e6c092f36287aebb506"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这道题考察群的阶、中心的阶和共轭类数这三个常用不变量是否足以计数有限非阿贝尔群的共轭拟群的全部良对合。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial and other abelian groups are excluded by the two noncommutativity premises. Trivial centers and arbitrary class sizes are allowed. Counts include good maps with fixed points.",
+        "correspondence": {
+          "conclusion": "The registered proposition says their cardinalities of good functions agree. The later counterexample gives the negated proposition and rules out a formula in those three invariants.",
+          "correspondence": "Finset.univ is a copy of the whole group, Nat.card counts the subtype of qualifying functions, and the equality comparison exactly expresses constancy on the fibers of the three numerical invariants.",
+          "definitions": "Example 2.6 and Definition 3.8 give left conjugation on the full carrier and the three good-involution identities. Appendix B defines k(G) as the number of conjugacy classes.",
+          "hypotheses": "Both groups are finite and each has a noncommuting pair. Their group, center and conjugacy class cardinalities agree individually.",
+          "reviewer": "site-review-Cc8khSSZAyIucETP_0VzyflaCQmzM8tzZnBc7MxlHr8",
+          "scope": "The target covers the determination in 11.6 and the source conditions its formula request on determination. The bound for conjugation subquandles in 11.7 concerns a different proposition.",
+          "source_statement": "Ta, arXiv:2505.08090v5, Section 11, Problem 11.6, p. 27, asks whether the whole conjugation-quandle good-involution count is determined by the group order, center order and class number. The formula request begins with 'If so'."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its definitions specialize the Trureturing Good encoding to Finset.univ. The later proof uses the pinned Trureturing negation, with Ta credited for the characterization that underlies the count.",
+        "domains": "The group carriers are in Type, sufficient since each finite group transports to its own Fin n. Fintype and DecidableEq express the finite data and both groups have separate Group instances.",
+        "evidence": {
+          "audit_sha256": "ab8e37935e61b0bf33eb3b83b60541c6daa3afd4aa5a1099dbf2e11f1bd989da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2836fcec009aafdfcd25b79797b2e3f7bb84a1d74490344cff4e2d4e07d44602"
+        },
+        "nonvacuity": "A finite nonabelian group paired with itself satisfies the premises. The two pinned order-64 groups exhibit equality of all three invariants even with unequal good-map counts.",
+        "preparer": "site-publication-1111f0b8c7945799bc5eb9a91b1be3903c5d7d68",
+        "reviewer": "site-review-Cc8khSSZAyIucETP_0VzyflaCQmzM8tzZnBc7MxlHr8",
+        "source_sha256": "da4560abe2439765f85e55962462a1fb480c49f5f20a4505771bd9c2a5068188",
+        "target_digest": "d00a2c68695c7a675d4e690b6518e01557cc95c82f709e6c092f36287aebb506"
+      },
       "source": {
         "authors": [
           "Lực Ta"
@@ -34,7 +58,7 @@
         "revision": "1111f0b8c7945799bc5eb9a91b1be3903c5d7d68",
         "sha256": "da4560abe2439765f85e55962462a1fb480c49f5f20a4505771bd9c2a5068188"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d00a2c68695c7a675d4e690b6518e01557cc95c82f709e6c092f36287aebb506"
     }
   }
